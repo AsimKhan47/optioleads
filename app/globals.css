@@ -1,10 +1,14 @@
 @import "tailwindcss";
 
+@import "aos/dist/aos.css";
+
+/* 🌞 Light theme setup */
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #1a1a1a; /* soft dark text for readability */
 }
 
+/* Apply Tailwind-compatible theme variables */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -12,15 +16,53 @@
   --font-mono: var(--font-geist-mono);
 }
 
+/* Disable dark mode — keep white theme */
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #ffffff;
+    --foreground: #1a1a1a;
   }
 }
 
+/* Global styles */
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 50s linear infinite;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+/* Pulse animation for all CTA buttons */
+@keyframes pulse-scale {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* Apply to all buttons with class "cta" */
+.cta {
+  animation: pulse-scale 1s ease-in-out infinite;
+  transition: transform 0.2s ease, background-color 0.2s ease;
 }
